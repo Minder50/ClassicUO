@@ -34,7 +34,9 @@ namespace ClassicUO.Game.UI.Gumps
             {
                 ref PopupMenuItem item = ref data.Items[i];
 
-                string text = Client.Game.UO.FileManager.Clilocs.GetString(item.Cliloc);
+                string text = item.Cliloc == 3006098
+                    ? "Rename"
+                    : Client.Game.UO.FileManager.Clilocs.GetString(item.Cliloc);
 
                 ushort hue = item.Hue;
 

@@ -1150,7 +1150,7 @@ namespace ClassicUO.Game.UI.Gumps
                         _textBox = new StbTextBox
                         (
                             1,
-                            32,
+                            25,
                             HPB_WIDTH,
                             true,
                             hue: Notoriety.GetHue((entity as Mobile)?.NotorietyFlag ?? NotorietyFlag.Gray),
@@ -1163,6 +1163,7 @@ namespace ClassicUO.Game.UI.Gumps
                             Width = HPB_WIDTH,
                             Height = 15,
                             IsEditable = false,
+                            AllowLatin1Input = true,
                             AcceptMouseInput = _canChangeName,
                             AcceptKeyboardInput = _canChangeName,
                             WantUpdateSize = false,
@@ -1541,9 +1542,9 @@ namespace ClassicUO.Game.UI.Gumps
                         _textBox = new StbTextBox
                         (
                             1,
-                            32,
+                            25,
                             120,
-                            false,
+                            true,
                             hue: textColor,
                             style: FontStyle.Fixed
                         )
@@ -1553,6 +1554,7 @@ namespace ClassicUO.Game.UI.Gumps
                             Width = 120,
                             Height = 15,
                             IsEditable = false,
+                            AllowLatin1Input = true,
                             AcceptMouseInput = _canChangeName,
                             AcceptKeyboardInput = _canChangeName,
                             WantUpdateSize = false,

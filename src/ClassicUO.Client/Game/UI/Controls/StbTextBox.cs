@@ -165,6 +165,7 @@ namespace ClassicUO.Game.UI.Controls
             set => Stb.SingleLine = !value;
         }
 
+        public bool AllowLatin1Input { get; set; }
         public bool NumbersOnly { get; set; }
 
         public int SelectionStart
@@ -875,7 +876,7 @@ namespace ClassicUO.Game.UI.Controls
                     Stb.Paste(c);
                     OnTextChanged(previousText);
                 }
-                else if (_rendererText.GetCharWidth(c[0]) > 0 || c[0] == '\n')
+                else if (_rendererText.GetCharWidth(c[0]) > 0 || c[0] == '\n' || AllowLatin1Input && c[0] is >= '\u00A0' and <= '\u00FF')
                 {
                     Stb.InputChar(c[0]);
                     OnTextChanged(previousText);

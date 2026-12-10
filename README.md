@@ -14,8 +14,8 @@ Individuals/hobbyists: support continued maintenance and development via PayPal:
 <img src="https://img.shields.io/discord/458277173208547350.svg?logo=discord"
 alt="chat on Discord"></a>
 
-[![GitHub Actions Status](https://github.com/ClassicUO/ClassicUO/workflows/Build-Test/badge.svg)](https://github.com/ClassicUO/ClassicUO/actions)
-[![GitHub Actions Status](https://github.com/ClassicUO/ClassicUO/workflows/Deploy/badge.svg)](https://github.com/ClassicUO/ClassicUO/actions)
+[![GitHub Actions Status](https://github.com/Minder50/ClassicUO/workflows/Build-Test/badge.svg)](https://github.com/Minder50/ClassicUO/actions)
+[![GitHub Actions Status](https://github.com/Minder50/ClassicUO/workflows/Deploy/badge.svg)](https://github.com/Minder50/ClassicUO/actions)
 
 # Introduction
 ClassicUO is an open source implementation of the Ultima Online Classic Client. This client is intended to emulate all standard client versions and is primarily tested against Ultima Online free shards.
@@ -43,7 +43,7 @@ Or visit the [ClassicUO Website](https://www.classicuo.eu/)
 
 # How to generate a release build
 ```
-git clone --recursive https://github.com/ClassicUO/ClassicUO.git
+git clone --recursive https://github.com/Minder50/ClassicUO.git
 cd ClassicUO/scripts
 bash build-naot.sh
 ```

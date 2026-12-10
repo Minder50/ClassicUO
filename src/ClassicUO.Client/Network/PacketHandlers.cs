@@ -4343,13 +4343,22 @@ namespace ClassicUO.Network
                 //===========================================================================================
                 //===========================================================================================
                 case 0x14: // display popup/context menu
-                    UIManager.ShowGamePopup(
-                        new PopupMenuGump(world, PopupMenuData.Parse(ref p))
-                        {
-                            X = world.DelayedObjectClickManager.LastMouseX,
-                            Y = world.DelayedObjectClickManager.LastMouseY
-                        }
+                    PopupMenuGump popup = new PopupMenuGump(world, PopupMenuData.Parse(ref p));
+                    popup.X = System.Math.Max(
+                        0,
+                        System.Math.Min(
+                            world.DelayedObjectClickManager.LastMouseX,
+                            Client.Game.ClientBounds.Width - popup.Width
+                        )
                     );
+                    popup.Y = System.Math.Max(
+                        0,
+                        System.Math.Min(
+                            world.DelayedObjectClickManager.LastMouseY,
+                            Client.Game.ClientBounds.Height - popup.Height
+                        )
+                    );
+                    UIManager.ShowGamePopup(popup);
 
                     break;
 
