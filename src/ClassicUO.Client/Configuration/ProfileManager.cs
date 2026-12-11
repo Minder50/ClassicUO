@@ -48,6 +48,11 @@ namespace ClassicUO.Configuration
             CurrentProfile.ServerName = servername;
             CurrentProfile.CharacterName = charactername;
 
+            if (CurrentProfile.VendorGumpHeight == Profile.OriginalVendorGumpHeight)
+            {
+                CurrentProfile.VendorGumpHeight = Profile.DefaultVendorGumpHeight;
+            }
+
             ValidateFields(CurrentProfile);
         }
 
