@@ -22,6 +22,9 @@ namespace ClassicUO.Game.UI.Controls
         private readonly FontStyle _fontStyle;
 
         private readonly int _maxCharCount = -1;
+        internal int EntryLimit => _maxCharCount;
+        protected bool PreserveLineBreaks { get; init; }
+        private int _scrollY;
 
         public class BeforeTextChangedEventArgs : EventArgs
         {
@@ -272,7 +275,7 @@ namespace ClassicUO.Game.UI.Controls
             TextEditRow r = _rendererText.GetLayoutRow(startIndex);
 
             int sx = ScreenCoordinateX;
-            int sy = ScreenCoordinateY;
+            int sy = ScreenCoordinateY - _scrollY;
 
             r.x0 += sx;
             r.x1 += sx;
@@ -330,6 +333,12 @@ namespace ClassicUO.Game.UI.Controls
         protected void UpdateCaretScreenPosition()
         {
             _caretScreenPosition = _rendererText.GetCaretPosition(Stb.CursorIndex);
+            if (Multiline && _fromServer && Height > 0)
+            {
+                int bottom = _caretScreenPosition.Y + _rendererCaret.Height;
+                int maxScroll = Math.Max(0, Math.Max(bottom, _rendererText.Height) - Height);
+                _scrollY = Math.Clamp(Math.Max(_scrollY, bottom - Height), 0, Math.Max(0, Math.Min(_caretScreenPosition.Y, maxScroll)));
+            }
         }
 
         private ControlKeys ApplyShiftIfNecessary(ControlKeys k)
@@ -551,7 +560,8 @@ namespace ClassicUO.Game.UI.Controls
                     break;
 
                 case SDL.SDL_Keycode.SDLK_V when Keyboard.Ctrl && IsEditable:
-                    OnTextInput(StringHelper.GetClipboardText(Multiline));
+                    // Let paragraph fields normalize CR, LF and CRLF before counting characters.
+                    OnTextInput(PreserveLineBreaks ? SDL.SDL_GetClipboardText() : StringHelper.GetClipboardText(Multiline));
 
                     break;
 
@@ -707,7 +717,7 @@ namespace ClassicUO.Game.UI.Controls
                     {
                         if (Multiline && !PassEnterToParent)
                         {
-                            if (!_fromServer && !IsMaxCharReached(0))
+                            if (PreserveLineBreaks || (!_fromServer && !IsMaxCharReached(0)))
                             {
                                 OnTextInput("\n");
                             }
@@ -897,9 +907,9 @@ namespace ClassicUO.Game.UI.Controls
                         RenderLists childRenderLists = new();
                         base.AddToRenderLists(childRenderLists, x, y, ref layerDepth);
                         childRenderLists.DrawRenderLists(batcher, sbyte.MaxValue);
-                        DrawSelection(batcher, x, y, layerDepth);
-                        _rendererText.Draw(batcher, x, y, layerDepth);
-                        DrawCaret(batcher, x, y, layerDepth);
+                        DrawSelection(batcher, x, y - _scrollY, layerDepth);
+                        _rendererText.Draw(batcher, x, y - _scrollY, layerDepth);
+                        DrawCaret(batcher, x, y - _scrollY, layerDepth);
 
                         batcher.ClipEnd();
                     }
